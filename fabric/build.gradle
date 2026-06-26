@@ -58,3 +58,10 @@ shadowJar {
     configurations = [project.configurations.shadowBundle]
     archiveClassifier = null
 }
+
+configurations.apiElements.outgoing.artifacts.clear()
+configurations.runtimeElements.outgoing.artifacts.clear()
+artifacts {
+    apiElements tasks.shadowJar
+    runtimeElements tasks.shadowJar
+}
